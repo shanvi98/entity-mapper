@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "Modular Entity Mapping API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Vendor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/vendors/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "vendors",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Vendor X\",\n  \"code\": \"VEND-X\",\n  \"description\": \"Sample vendor\",\n  \"is_active\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/products/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "products",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Product X\",\n  \"code\": \"PROD-X\",\n  \"description\": \"Sample product\",\n  \"is_active\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Create Vendor-Product Mapping",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/vendor-product-mappings/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "vendor-product-mappings",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vendor\": 1,\n  \"product\": 1,\n  \"primary_mapping\": true,\n  \"is_active\": true\n}"
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ]
+}
